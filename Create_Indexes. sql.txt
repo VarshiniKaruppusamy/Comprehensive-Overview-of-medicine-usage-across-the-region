@@ -1,0 +1,75 @@
+Create Indexes:
+
+-- 1. burden_disease
+-- Index for faster queries by year
+CREATE INDEX idx_year ON burden_disease(year);
+-- Index for quick lookups by country
+CREATE INDEX idx_country ON burden_disease(country);
+
+-- 2. description
+CREATE INDEX idx_disease_name ON disease_description(disease);
+
+-- 3. diet
+CREATE INDEX idx_diet_disease ON diet(Disease);
+
+-- 4.hospitals
+-- Index for geographic lookups
+CREATE INDEX idx_location ON hospitals(LATITUDE, LONGITUDE);
+-- Index for state and city filtering
+CREATE INDEX idx_state_city ON hospitals(STATE, CITY);
+-- Index for ZIP-based searches
+CREATE INDEX idx_zip ON hospitals(ZIP);
+-- Index for type and status filters
+CREATE INDEX idx_type_status ON hospitals(TYPE, STATUS);
+
+-- 5. infectious_disease
+-- Index for fast filtering by year
+CREATE INDEX idx_infectious_year ON infectious_disease(year);
+-- Index for disease name lookup
+CREATE INDEX idx_infectious_disease ON infectious_disease(disease);
+-- Index for county-level analysis
+CREATE INDEX idx_infectious_county ON infectious_disease(county);
+
+-- 6. medication
+CREATE INDEX idx_medication_disease ON medication(disease);
+
+-- 7. medicine_detail
+-- Index on category for filtering
+CREATE INDEX idx_medicine_category ON medicine_detail(category);
+-- Index on manufacturer for fast search
+CREATE INDEX idx_medicine_manufacturer ON medicine_detail(manufacturer);
+-- Index on classification for grouping
+CREATE INDEX idx_medicine_classification ON medicine_detail(classification);
+
+-- 8. patients_appointment
+-- Index for quick filtering by appointment time
+CREATE INDEX idx_appointment_time ON patients_appointment(appointment_time);
+-- Index for location-based filtering
+CREATE INDEX idx_location ON patients_appointment(location);
+-- Index on disease name to help with disease-specific queries
+CREATE INDEX idx_disease_name ON patients_appointment(disease_name);
+
+-- 9. precautions_df
+-- Index on disease name for quick lookup
+CREATE INDEX idx_precautions_disease ON precautions_df(disease);
+
+-- 10. symptom_severity
+-- Index on symptom for quick lookups
+CREATE INDEX idx_symptom_name ON symptom_severity(symptom);
+
+-- 11. symptoms_df
+-- Index on disease for fast filtering
+CREATE INDEX idx_symptoms_disease ON symtoms_df(disease);
+-- Optional indexes on symptoms if individual symptom filters are common
+CREATE INDEX idx_symptom1 ON symtoms_df(symptom_1);
+CREATE INDEX idx_symptom2 ON symtoms_df(symptom_2);
+CREATE INDEX idx_symptom3 ON symtoms_df(symptom_3);
+CREATE INDEX idx_symptom4 ON symtoms_df(symptom_4);
+
+-- 12. training
+-- Index for quick prognosis filtering (e.g., prediction, disease grouping)
+CREATE INDEX idx_training_prognosis ON training(prognosis);
+
+ -- 13. workout_df
+-- Index to speed up disease-based lookup
+CREATE INDEX idx_workout_disease ON workout_df(disease);
